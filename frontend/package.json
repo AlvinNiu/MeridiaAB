@@ -4,11 +4,11 @@
   "description": "消费金融行业AB实验平台 - 前端",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "build:tsc": "vue-tsc && vite build",
-    "preview": "vite preview",
-    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix"
+    "dev": "npx vite",
+    "build": "npx vite build",
+    "build:tsc": "npx vue-tsc && npx vite build",
+    "preview": "npx vite preview",
+    "lint": "npx eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix"
   },
   "dependencies": {
     "vue": "^3.4.15",
