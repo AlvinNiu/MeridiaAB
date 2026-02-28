@@ -462,10 +462,17 @@ const initExperiments = () => {
         trafficPercent: 50,
         config: { 
           channel: 'sms_only',
+          sceneCode: 'SMS_REPAYMENT_T2_001',
           targetGroup: '中高风险未还款客户',
           pushTime: 'T-2 09:00',
           smsTemplateId: 'SMS_REPAYMENT_REMIND_001',
-          smsContent: '【XX金融】您的借款将于{X}月{X}日到期，请及时还款。'
+          smsContent: '【XX金融】您的借款将于{X}月{X}日到期，请及时还款。',
+          smsSignName: 'XX金融',
+          smsType: 'notification',
+          smsChannel: 'aliyun',
+          smsPriority: 'normal',
+          fallbackPolicy: 'none',
+          dedupInterval: 0
         }
       },
       treatmentGroups: [
@@ -476,9 +483,16 @@ const initExperiments = () => {
           trafficPercent: 25,
           config: { 
             channel: 'ai_call',
+            sceneCode: 'AI_CALL_REPAYMENT_T2_001',
             targetGroup: '中高风险未还款客户',
+            triggerCondition: 'T-2 09:00',
             pushTime: 'T-2 09:00',
             callTimeWindow: '09:00-12:00',
+            outboundLineId: 'LINE_AI_001',
+            outboundNumber: '400-888-8888',
+            asrEngine: 'aliyun',
+            ttsEngine: 'aliyun',
+            voiceType: 'female_sweet',
             callScriptId: 'AI_CALL_SCRIPT_001',
             callScriptName: '标准还款提醒话术',
             callScriptContent: '您好，这里是XX金融客服中心。您的借款将于后天到期，金额为{X}元，请及时还款。如需帮助请按1，重复请按2。',
@@ -486,7 +500,27 @@ const initExperiments = () => {
             retryInterval: 30,
             effectiveDuration: 10,
             callPriority: 'high',
-            outboundNumber: '400-XXX-XXXX'
+            callTimeout: 60,
+            ringDuration: 45,
+            noAnswerAction: 'retry_next_day',
+            busyAction: 'retry_after_30min',
+            hangupPolicy: 'hangup_after_completion',
+            intentRecognition: {
+              enabled: true,
+              intentList: ['will_repay', 'need_help', 'no_intent'],
+              confidenceThreshold: 0.75
+            },
+            transferToAgent: {
+              enabled: true,
+              triggerKeywords: ['人工', '客服', '帮助'],
+              maxQueueTime: 300
+            },
+            smsFallback: {
+              enabled: true,
+              trigger: 'call_fail_or_no_answer',
+              delay: 60,
+              templateId: 'SMS_FALLBACK_001'
+            }
           }
         },
         {
@@ -496,9 +530,16 @@ const initExperiments = () => {
           trafficPercent: 25,
           config: { 
             channel: 'ai_call',
+            sceneCode: 'AI_CALL_REPAYMENT_T2_002',
             targetGroup: '中高风险未还款客户',
+            triggerCondition: 'T-2 12:00',
             pushTime: 'T-2 12:00',
             callTimeWindow: '12:00-14:00',
+            outboundLineId: 'LINE_AI_002',
+            outboundNumber: '400-888-8888',
+            asrEngine: 'aliyun',
+            ttsEngine: 'aliyun',
+            voiceType: 'female_calm',
             callScriptId: 'AI_CALL_SCRIPT_001',
             callScriptName: '标准还款提醒话术',
             callScriptContent: '您好，这里是XX金融客服中心。您的借款将于后天到期，金额为{X}元，请及时还款。如需帮助请按1，重复请按2。',
@@ -506,7 +547,27 @@ const initExperiments = () => {
             retryInterval: 30,
             effectiveDuration: 10,
             callPriority: 'medium',
-            outboundNumber: '400-XXX-XXXX'
+            callTimeout: 60,
+            ringDuration: 45,
+            noAnswerAction: 'retry_next_day',
+            busyAction: 'retry_after_30min',
+            hangupPolicy: 'hangup_after_completion',
+            intentRecognition: {
+              enabled: true,
+              intentList: ['will_repay', 'need_help', 'no_intent'],
+              confidenceThreshold: 0.75
+            },
+            transferToAgent: {
+              enabled: true,
+              triggerKeywords: ['人工', '客服', '帮助'],
+              maxQueueTime: 300
+            },
+            smsFallback: {
+              enabled: true,
+              trigger: 'call_fail_or_no_answer',
+              delay: 60,
+              templateId: 'SMS_FALLBACK_001'
+            }
           }
         }
       ],
