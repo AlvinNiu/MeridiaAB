@@ -114,7 +114,15 @@
             <el-radio-group v-model="audienceType">
               <el-radio label="all">全部用户</el-radio>
               <el-radio label="custom">自定义规则</el-radio>
+              <el-radio label="whitelist">
+                <el-tooltip content="仅白名单用户参与实验，固定分配至各实验组，不参与分流">
+                  <span>白名单 <el-icon><QuestionFilled /></el-icon></span>
+                </el-tooltip>
+              </el-radio>
             </el-radio-group>
+            <div class="form-tip" v-if="audienceType === 'whitelist'">
+              白名单用户将固定分配至指定实验组，不受随机分流影响，适用于测试验证场景
+            </div>
           </el-form-item>
           
           <template v-if="audienceType === 'custom'">
@@ -148,6 +156,22 @@
                 </div>
                 <el-button type="primary" :icon="Plus" @click="addFilterGroup">添加筛选组（或关系）</el-button>
               </div>
+            </el-form-item>
+          </template>
+          
+          <template v-if="audienceType === 'whitelist'">
+            <el-form-item label="白名单用户">
+              <el-select-v2
+                v-model="whitelistUsers"
+                :options="mockUserOptions"
+                placeholder="选择白名单用户"
+                multiple
+                filterable
+                allow-create
+                clearable
+                style="width: 100%;"
+              />
+              <div class="form-tip">白名单用户将参与实验，需在下方"实验版本"步骤中为各组分配白名单</div>
             </el-form-item>
           </template>
           
@@ -509,6 +533,7 @@ const currentStep = ref(0)
 const audienceType = ref('custom')
 const showTrafficCalculator = ref(false)
 const sampleSizeResult = ref<{ perGroup: number; total: number } | null>(null)
+const whitelistUsers = ref<string[]>([])
 
 // 表单数据（带默认值，方便演示）
 const form = reactive({
@@ -580,6 +605,18 @@ const userOptions = [
   { value: 'user_test_001', label: '测试用户001' },
   { value: 'user_test_002', label: '测试用户002' },
   { value: 'user_test_003', label: '测试用户003' }
+]
+
+// 白名单用户选项（用于目标受众选择白名单模式）
+const mockUserOptions = [
+  { value: 'user_whitelist_001', label: '白名单用户001 (13800138001)' },
+  { value: 'user_whitelist_002', label: '白名单用户002 (13800138002)' },
+  { value: 'user_whitelist_003', label: '白名单用户003 (13800138003)' },
+  { value: 'user_whitelist_004', label: '白名单用户004 (13800138004)' },
+  { value: 'user_whitelist_005', label: '白名单用户005 (13800138005)' },
+  { value: 'user_test_001', label: '测试用户001 (13900139001)' },
+  { value: 'user_test_002', label: '测试用户002 (13900139002)' },
+  { value: 'user_test_003', label: '测试用户003 (13900139003)' }
 ]
 
 // 指标分类
@@ -759,6 +796,19 @@ const prevStep = () => {
 }
 
 const handleSubmit = (submitForReview: boolean) => {
+  // 构建受众规则
+  let segments: any[] = []
+  if (audienceType.value === 'custom') {
+    segments = audienceFilters.value
+  } else if (audienceType.value === 'whitelist') {
+    segments = [{
+      id: 'seg_whitelist',
+      name: '白名单用户',
+      type: 'whitelist',
+      userList: whitelistUsers.value
+    }]
+  }
+  
   const experimentData: Partial<Experiment> = {
     name: form.name,
     description: form.description,
@@ -780,7 +830,7 @@ const handleSubmit = (submitForReview: boolean) => {
         ...form.treatmentGroups.flatMap((g: any) => g.testUsers.map((userId: string) => ({ userId, groupId: g.id })))
       ],
       blacklist: [],
-      segments: audienceType.value === 'custom' ? audienceFilters.value : []
+      segments: segments
     },
     targetMetrics: form.targetMetrics,
     auxiliaryMetrics: form.auxiliaryMetrics,
