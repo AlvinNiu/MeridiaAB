@@ -816,12 +816,18 @@ const handleSubmit = (submitForReview: boolean) => {
     duration: form.duration,
     creator: form.creator,
     controlGroup: {
-      ...form.controlGroup,
-      config: Object.fromEntries(form.controlGroup.params.map(p => [p.name, p.value]))
+      id: form.controlGroup.id,
+      name: form.controlGroup.name,
+      description: form.controlGroup.description,
+      trafficPercent: form.controlGroup.trafficPercent,
+      params: form.controlGroup.params
     },
     treatmentGroups: form.treatmentGroups.map(g => ({
-      ...g,
-      config: Object.fromEntries(g.params.map((p: any) => [p.name, p.value]))
+      id: g.id,
+      name: g.name,
+      description: g.description,
+      trafficPercent: g.trafficPercent,
+      params: g.params
     })),
     trafficConfig: {
       diversionType: 'hash',
@@ -863,8 +869,8 @@ onMounted(() => {
         description: exp.description,
         type: exp.type,
         duration: exp.duration,
-        controlGroup: { ...exp.controlGroup, params: [], testUsers: [] },
-        treatmentGroups: exp.treatmentGroups.map(g => ({ ...g, params: [], testUsers: [] })),
+        controlGroup: { ...exp.controlGroup, testUsers: [] },
+        treatmentGroups: exp.treatmentGroups.map(g => ({ ...g, testUsers: [] })),
         targetMetrics: exp.targetMetrics,
         auxiliaryMetrics: exp.auxiliaryMetrics
       })

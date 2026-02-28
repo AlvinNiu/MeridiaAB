@@ -52,7 +52,7 @@ export const useExperimentStore = defineStore('experiment', () => {
         name: '对照组',
         description: '对照组',
         trafficPercent: 50,
-        config: {}
+        params: []
       },
       treatmentGroups: data.treatmentGroups || [],
       trafficConfig: data.trafficConfig || {

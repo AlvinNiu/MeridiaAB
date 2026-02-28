@@ -38,12 +38,18 @@ export interface Experiment {
   history: ExperimentHistory[]
 }
 
+export interface ExperimentParam {
+  name: string
+  type: 'string' | 'number' | 'boolean' | 'json'
+  value: string
+}
+
 export interface ExperimentGroup {
   id: string
   name: string
   description: string
   trafficPercent: number
-  config: Record<string, any>
+  params?: ExperimentParam[]
 }
 
 export interface TrafficConfig {

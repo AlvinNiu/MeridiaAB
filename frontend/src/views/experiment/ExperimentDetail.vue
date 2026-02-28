@@ -50,6 +50,18 @@
                 <div class="group-title">对照组 ({{ experiment?.controlGroup.trafficPercent }}%)</div>
                 <div class="group-name">{{ experiment?.controlGroup.name }}</div>
                 <div class="group-desc">{{ experiment?.controlGroup.description }}</div>
+                <div class="group-params" v-if="experiment?.controlGroup.params?.length">
+                  <el-divider content-position="left">参数配置</el-divider>
+                  <el-descriptions :column="1" size="small" border>
+                    <el-descriptions-item 
+                      v-for="param in experiment.controlGroup.params" 
+                      :key="param.name"
+                      :label="param.name"
+                    >
+                      {{ param.value }}
+                    </el-descriptions-item>
+                  </el-descriptions>
+                </div>
                 <div class="group-sample">
                   <el-statistic title="样本量" :value="mockSampleData.control" />
                 </div>
@@ -65,6 +77,18 @@
                 <div class="group-title">实验组 ({{ group.trafficPercent }}%)</div>
                 <div class="group-name">{{ group.name }}</div>
                 <div class="group-desc">{{ group.description }}</div>
+                <div class="group-params" v-if="group.params?.length">
+                  <el-divider content-position="left">参数配置</el-divider>
+                  <el-descriptions :column="1" size="small" border>
+                    <el-descriptions-item 
+                      v-for="param in group.params" 
+                      :key="param.name"
+                      :label="param.name"
+                    >
+                      {{ param.value }}
+                    </el-descriptions-item>
+                  </el-descriptions>
+                </div>
                 <div class="group-sample">
                   <el-statistic title="样本量" :value="mockSampleData[group.id] || 0" />
                 </div>
@@ -420,6 +444,20 @@ const formatDate = (date?: string) => {
   return dayjs(date).format('YYYY-MM-DD HH:mm')
 }
 
+// 展平配置对象
+const flattenConfig = (config: Record<string, any>, prefix = ''): Record<string, any> => {
+  const result: Record<string, any> = {}
+  for (const key in config) {
+    const newKey = prefix ? `${prefix}.${key}` : key
+    if (typeof config[key] === 'object' && config[key] !== null) {
+      Object.assign(result, flattenConfig(config[key], newKey))
+    } else {
+      result[newKey] = config[key]
+    }
+  }
+  return result
+}
+
 // 操作
 const handleSubmit = () => {
   ElMessageBox.confirm('确定提交实验进行审核吗？', '提示', {
@@ -555,6 +593,29 @@ onMounted(() => {
       font-size: 13px;
       color: #606266;
       margin-bottom: 16px;
+    }
+    
+    .group-params {
+      margin: 12px 0;
+      
+      :deep(.el-divider__text) {
+        font-size: 12px;
+        color: #909399;
+      }
+      
+      :deep(.el-descriptions__label) {
+        width: 120px;
+        background: rgba(255, 255, 255, 0.6);
+      }
+      
+      :deep(.el-descriptions__content) {
+        word-break: break-all;
+        font-size: 12px;
+      }
+    }
+    
+    .group-sample {
+      margin-top: 16px;
     }
   }
   

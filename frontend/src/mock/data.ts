@@ -460,20 +460,11 @@ const initExperiments = () => {
         name: '对照组-不外呼',
         description: '中高风险客户不拨打AI外呼，仅接收原有短信提醒',
         trafficPercent: 50,
-        config: { 
-          channel: 'sms_only',
-          sceneCode: 'SMS_REPAYMENT_T2_001',
-          targetGroup: '中高风险未还款客户',
-          pushTime: 'T-2 09:00',
-          smsTemplateId: 'SMS_REPAYMENT_REMIND_001',
-          smsContent: '【XX金融】您的借款将于{X}月{X}日到期，请及时还款。',
-          smsSignName: 'XX金融',
-          smsType: 'notification',
-          smsChannel: 'aliyun',
-          smsPriority: 'normal',
-          fallbackPolicy: 'none',
-          dedupInterval: 0
-        }
+        params: [
+          { name: 'channel', type: 'string', value: 'sms_only' },
+          { name: 'sceneCode', type: 'string', value: 'SMS_REPAYMENT_T2_001' },
+          { name: 'smsTemplateId', type: 'string', value: 'SMS_REPAYMENT_REMIND_001' }
+        ]
       },
       treatmentGroups: [
         {
@@ -481,94 +472,22 @@ const initExperiments = () => {
           name: '实验组1-T-2上午9点外呼',
           description: 'T-2上午9点对中高风险客户进行AI外呼提醒',
           trafficPercent: 25,
-          config: { 
-            channel: 'ai_call',
-            sceneCode: 'AI_CALL_REPAYMENT_T2_001',
-            targetGroup: '中高风险未还款客户',
-            triggerCondition: 'T-2 09:00',
-            pushTime: 'T-2 09:00',
-            callTimeWindow: '09:00-12:00',
-            outboundLineId: 'LINE_AI_001',
-            outboundNumber: '400-888-8888',
-            asrEngine: 'aliyun',
-            ttsEngine: 'aliyun',
-            voiceType: 'female_sweet',
-            callScriptId: 'AI_CALL_SCRIPT_001',
-            callScriptName: '标准还款提醒话术',
-            callScriptContent: '您好，这里是XX金融客服中心。您的借款将于后天到期，金额为{X}元，请及时还款。如需帮助请按1，重复请按2。',
-            maxRetryCount: 3,
-            retryInterval: 30,
-            effectiveDuration: 10,
-            callPriority: 'high',
-            callTimeout: 60,
-            ringDuration: 45,
-            noAnswerAction: 'retry_next_day',
-            busyAction: 'retry_after_30min',
-            hangupPolicy: 'hangup_after_completion',
-            intentRecognition: {
-              enabled: true,
-              intentList: ['will_repay', 'need_help', 'no_intent'],
-              confidenceThreshold: 0.75
-            },
-            transferToAgent: {
-              enabled: true,
-              triggerKeywords: ['人工', '客服', '帮助'],
-              maxQueueTime: 300
-            },
-            smsFallback: {
-              enabled: true,
-              trigger: 'call_fail_or_no_answer',
-              delay: 60,
-              templateId: 'SMS_FALLBACK_001'
-            }
-          }
+          params: [
+            { name: 'channel', type: 'string', value: 'ai_call' },
+            { name: 'sceneCode', type: 'string', value: 'AI_CALL_REPAYMENT_T2_001' },
+            { name: 'callTimeWindow', type: 'string', value: '09:00-12:00' }
+          ]
         },
         {
           id: 'grp_treatment_12pm',
           name: '实验组2-T-2中午12点外呼',
           description: 'T-2中午12点对中高风险客户进行AI外呼提醒，测试不同时段效果',
           trafficPercent: 25,
-          config: { 
-            channel: 'ai_call',
-            sceneCode: 'AI_CALL_REPAYMENT_T2_002',
-            targetGroup: '中高风险未还款客户',
-            triggerCondition: 'T-2 12:00',
-            pushTime: 'T-2 12:00',
-            callTimeWindow: '12:00-14:00',
-            outboundLineId: 'LINE_AI_002',
-            outboundNumber: '400-888-8888',
-            asrEngine: 'aliyun',
-            ttsEngine: 'aliyun',
-            voiceType: 'female_calm',
-            callScriptId: 'AI_CALL_SCRIPT_001',
-            callScriptName: '标准还款提醒话术',
-            callScriptContent: '您好，这里是XX金融客服中心。您的借款将于后天到期，金额为{X}元，请及时还款。如需帮助请按1，重复请按2。',
-            maxRetryCount: 3,
-            retryInterval: 30,
-            effectiveDuration: 10,
-            callPriority: 'medium',
-            callTimeout: 60,
-            ringDuration: 45,
-            noAnswerAction: 'retry_next_day',
-            busyAction: 'retry_after_30min',
-            hangupPolicy: 'hangup_after_completion',
-            intentRecognition: {
-              enabled: true,
-              intentList: ['will_repay', 'need_help', 'no_intent'],
-              confidenceThreshold: 0.75
-            },
-            transferToAgent: {
-              enabled: true,
-              triggerKeywords: ['人工', '客服', '帮助'],
-              maxQueueTime: 300
-            },
-            smsFallback: {
-              enabled: true,
-              trigger: 'call_fail_or_no_answer',
-              delay: 60,
-              templateId: 'SMS_FALLBACK_001'
-            }
-          }
+          params: [
+            { name: 'channel', type: 'string', value: 'ai_call' },
+            { name: 'sceneCode', type: 'string', value: 'AI_CALL_REPAYMENT_T2_002' },
+            { name: 'callTimeWindow', type: 'string', value: '12:00-14:00' }
+          ]
         }
       ],
       
@@ -707,14 +626,11 @@ const initExperiments = () => {
         name: '对照组-仅短信提醒',
         description: '仅接收原有短信提醒，不接收企微消息',
         trafficPercent: 40,
-        config: { 
-          channel: 'sms_only',
-          pushTimes: [],
-          targetGroup: '已关注企微客户',
-          qwMessageEnabled: false,
-          smsTemplateId: 'SMS_REPAYMENT_REMIND_001',
-          smsContent: '【XX金融】您的借款将于{X}月{X}日到期，请及时还款。'
-        }
+        params: [
+          { name: 'channel', type: 'string', value: 'sms_only' },
+          { name: 'qwMessageEnabled', type: 'boolean', value: 'false' },
+          { name: 'smsTemplateId', type: 'string', value: 'SMS_REPAYMENT_REMIND_001' }
+        ]
       },
       treatmentGroups: [
         {
@@ -722,91 +638,22 @@ const initExperiments = () => {
           name: '实验组1-三波次企微提醒',
           description: 'T-3/T-1/T日三波次企微消息提醒',
           trafficPercent: 30,
-          config: { 
-            channel: 'qw_message',
-            qwMessageEnabled: true,
-            targetGroup: '已关注企微客户',
-            pushTimes: ['T-3 11:00', 'T-1 11:00', 'T日 11:00'],
-            messageWaves: [
-              {
-                waveIndex: 1,
-                triggerDay: 'T-3',
-                pushTime: '11:00',
-                messageTemplateId: 'QW_REPAYMENT_T3_001',
-                messageTitle: '还款提醒',
-                messageContent: '您的借款将于3天后到期，金额{X}元，请确保账户余额充足。',
-                buttonText: '立即还款',
-                jumpUrl: '/pages/repayment/index?orderId={orderId}',
-                messageType: 'text_card'
-              },
-              {
-                waveIndex: 2,
-                triggerDay: 'T-1',
-                pushTime: '11:00',
-                messageTemplateId: 'QW_REPAYMENT_T1_001',
-                messageTitle: '还款提醒',
-                messageContent: '您的借款将于明天到期，金额{X}元，请及时还款避免逾期。',
-                buttonText: '立即还款',
-                jumpUrl: '/pages/repayment/index?orderId={orderId}',
-                messageType: 'text_card'
-              },
-              {
-                waveIndex: 3,
-                triggerDay: 'T日',
-                pushTime: '11:00',
-                messageTemplateId: 'QW_REPAYMENT_T0_001',
-                messageTitle: '今日到期提醒',
-                messageContent: '您的借款今日到期，金额{X}元，请立即还款。',
-                buttonText: '立即还款',
-                jumpUrl: '/pages/repayment/index?orderId={orderId}&urgent=true',
-                messageType: 'text_card',
-                urgencyLevel: 'high'
-              }
-            ],
-            followUpStrategy: 'continue_if_unread',
-            unreadFallbackChannel: 'sms',
-            unreadFallbackDelay: 120
-          }
+          params: [
+            { name: 'channel', type: 'string', value: 'qw_message' },
+            { name: 'qwMessageEnabled', type: 'boolean', value: 'true' },
+            { name: 'pushTimes', type: 'json', value: '["T-3 11:00", "T-1 11:00", "T日 11:00"]' }
+          ]
         },
         {
           id: 'grp_qw_2wave',
           name: '实验组2-两波次企微提醒',
           description: 'T-2/T日两波次企微消息提醒，对比三波次效果',
           trafficPercent: 30,
-          config: { 
-            channel: 'qw_message',
-            qwMessageEnabled: true,
-            targetGroup: '已关注企微客户',
-            pushTimes: ['T-2 11:00', 'T日 11:00'],
-            messageWaves: [
-              {
-                waveIndex: 1,
-                triggerDay: 'T-2',
-                pushTime: '11:00',
-                messageTemplateId: 'QW_REPAYMENT_T2_001',
-                messageTitle: '还款提醒',
-                messageContent: '您的借款将于2天后到期，金额{X}元，请确保账户余额充足。',
-                buttonText: '立即还款',
-                jumpUrl: '/pages/repayment/index?orderId={orderId}',
-                messageType: 'text_card'
-              },
-              {
-                waveIndex: 2,
-                triggerDay: 'T日',
-                pushTime: '11:00',
-                messageTemplateId: 'QW_REPAYMENT_T0_001',
-                messageTitle: '今日到期提醒',
-                messageContent: '您的借款今日到期，金额{X}元，请立即还款。',
-                buttonText: '立即还款',
-                jumpUrl: '/pages/repayment/index?orderId={orderId}&urgent=true',
-                messageType: 'text_card',
-                urgencyLevel: 'high'
-              }
-            ],
-            followUpStrategy: 'continue_if_unread',
-            unreadFallbackChannel: 'sms',
-            unreadFallbackDelay: 120
-          }
+          params: [
+            { name: 'channel', type: 'string', value: 'qw_message' },
+            { name: 'qwMessageEnabled', type: 'boolean', value: 'true' },
+            { name: 'pushTimes', type: 'json', value: '["T-2 11:00", "T日 11:00"]' }
+          ]
         }
       ],
       
@@ -861,13 +708,11 @@ const initExperiments = () => {
         name: '对照组-不推送订阅消息',
         description: '不引导订阅小程序消息，仅使用原有提醒渠道',
         trafficPercent: 50,
-        config: { 
-          channel: 'sms_only',
-          subscribeGuide: false,
-          pushEnabled: false,
-          smsTemplateId: 'SMS_REPAYMENT_REMIND_001',
-          smsContent: '【XX金融】您的借款将于{X}月{X}日到期，请及时还款。'
-        }
+        params: [
+          { name: 'channel', type: 'string', value: 'sms_only' },
+          { name: 'subscribeGuide', type: 'boolean', value: 'false' },
+          { name: 'pushEnabled', type: 'boolean', value: 'false' }
+        ]
       },
       treatmentGroups: [
         {
@@ -875,71 +720,13 @@ const initExperiments = () => {
           name: '实验组-引导订阅+推送',
           description: '在借款/还款环节引导订阅，订阅后推送T-5/T-2/T日提醒',
           trafficPercent: 50,
-          config: { 
-            channel: 'mp_subscribe',
-            subscribeGuide: true,
-            pushEnabled: true,
-            subscribeNodes: [
-              {
-                node: '立即借款',
-                triggerPage: '/pages/loan/apply',
-                popupType: 'modal',
-                popupTitle: '开启还款提醒',
-                popupContent: '订阅消息提醒，还款日前自动通知您，避免逾期。',
-                confirmButtonText: '立即开启',
-                cancelButtonText: '暂不开启',
-                subscribeTemplateIds: ['TEMPLATE_REPAYMENT_REMIND', 'TEMPLATE_OVERDUE_ALERT']
-              },
-              {
-                node: '账单还款',
-                triggerPage: '/pages/repayment/index',
-                popupType: 'modal',
-                popupTitle: '开启还款提醒',
-                popupContent: '订阅后将在还款日前5天、2天、当天提醒您。',
-                confirmButtonText: '立即开启',
-                cancelButtonText: '暂不开启',
-                subscribeTemplateIds: ['TEMPLATE_REPAYMENT_REMIND', 'TEMPLATE_OVERDUE_ALERT']
-              },
-              {
-                node: '查看账单',
-                triggerPage: '/pages/bill/detail',
-                popupType: 'toast',
-                popupContent: '订阅还款提醒，避免逾期',
-                confirmButtonText: '开启提醒',
-                subscribeTemplateIds: ['TEMPLATE_REPAYMENT_REMIND']
-              }
-            ],
-            subscribeTemplates: [
-              {
-                templateId: 'TEMPLATE_REPAYMENT_REMIND',
-                templateName: '还款提醒通知',
-                templateType: '一次性订阅',
-                usageScenarios: ['T-5还款提醒', 'T-2还款提醒', 'T日还款提醒']
-              },
-              {
-                templateId: 'TEMPLATE_OVERDUE_ALERT',
-                templateName: '逾期提醒通知',
-                templateType: '一次性订阅',
-                usageScenarios: ['T+2逾期提醒', 'T+7逾期提醒', 'T+20逾期提醒']
-              }
-            ],
-            pushSchedule: [
-              {
-                phase: 'T-5',
-                pushTime: '10:00',
-                templateId: 'TEMPLATE_REPAYMENT_REMIND',
-                pagePath: '/pages/repayment/index?orderId={orderId}',
-                dataMapping: {
-                  thing1: '{到期日期}',
-                  amount2: '{应还金额}',
-                  thing3: '{产品名称}'
-                }
-              },
-              {
-                phase: 'T-2',
-                pushTime: '10:00',
-                templateId: 'TEMPLATE_REPAYMENT_REMIND',
-                pagePath: '/pages/repayment/index?orderId={orderId}&urgent=true',
+          params: [
+            { name: 'channel', type: 'string', value: 'mp_subscribe' },
+            { name: 'subscribeGuide', type: 'boolean', value: 'true' },
+            { name: 'pushEnabled', type: 'boolean', value: 'true' }
+          ]
+        }
+      ],
                 dataMapping: {
                   thing1: '{到期日期}',
                   amount2: '{应还金额}',
@@ -1016,16 +803,11 @@ const initExperiments = () => {
         name: '对照组-人工催收',
         description: '逾期后使用现有人工催收方式',
         trafficPercent: 50,
-        config: { 
-          channel: 'manual_call',
-          reminderType: 'manual_call_only',
-          pushTimes: [],
-          manualCallSchedule: [
-            { day: 'T+1', time: '14:00', priority: 'normal' },
-            { day: 'T+3', time: '10:00', priority: 'high' },
-            { day: 'T+7', time: '09:00', priority: 'urgent' }
-          ]
-        }
+        params: [
+          { name: 'channel', type: 'string', value: 'manual_call' },
+          { name: 'reminderType', type: 'string', value: 'manual_call_only' },
+          { name: 'pushTimes', type: 'json', value: '[]' }
+        ]
       },
       treatmentGroups: [
         {
@@ -1033,71 +815,11 @@ const initExperiments = () => {
           name: '实验组-小程序逾期提醒+人工',
           description: '小程序T+2/T+7/T+20提醒+人工催收结合',
           trafficPercent: 50,
-          config: { 
-            channel: 'mp_plus_manual',
-            reminderType: 'mp_plus_manual',
-            subscribeRequirement: true,
-            subscribeTemplateId: 'TEMPLATE_OVERDUE_ALERT',
-            pushSchedule: [
-              {
-                phase: 'T+2',
-                pushTime: '10:00',
-                templateId: 'TEMPLATE_OVERDUE_ALERT',
-                pagePath: '/pages/repayment/index?orderId={orderId}&overdue=true',
-                dataMapping: {
-                  thing1: '{逾期天数}',
-                  amount2: '{逾期金额}',
-                  thing3: '请尽快还款，避免影响征信',
-                  thing4: '点击立即还款'
-                },
-                urgencyLevel: 'medium'
-              },
-              {
-                phase: 'T+7',
-                pushTime: '10:00',
-                templateId: 'TEMPLATE_OVERDUE_ALERT',
-                pagePath: '/pages/repayment/index?orderId={orderId}&overdue=true',
-                dataMapping: {
-                  thing1: '{逾期天数}',
-                  amount2: '{逾期金额}',
-                  thing3: '已逾期7天，请立即还款',
-                  thing4: '联系客服协商还款方案'
-                },
-                urgencyLevel: 'high',
-                manualCallTrigger: {
-                  enabled: true,
-                  condition: 'push_unread_after_4h',
-                  callPriority: 'urgent'
-                }
-              },
-              {
-                phase: 'T+20',
-                pushTime: '10:00',
-                templateId: 'TEMPLATE_OVERDUE_ALERT',
-                pagePath: '/pages/repayment/index?orderId={orderId}&overdue=true',
-                dataMapping: {
-                  thing1: '{逾期天数}',
-                  amount2: '{逾期金额}',
-                  thing3: '严重逾期，请立即处理',
-                  thing4: '法律风险提示'
-                },
-                urgencyLevel: 'critical',
-                manualCallTrigger: {
-                  enabled: true,
-                  condition: 'immediate_after_push',
-                  callPriority: 'urgent'
-                }
-              }
-            ],
-            manualCallSchedule: [
-              { day: 'T+3', time: '14:00', priority: 'high' },
-              { day: 'T+10', time: '10:00', priority: 'urgent' },
-              { day: 'T+25', time: '09:00', priority: 'urgent' }
-            ],
-            fallbackChannel: 'ai_call',
-            fallbackTrigger: 'unsubscribed_and_overdue_3d',
-            escalationStrategy: 'intensify_if_unpaid'
-          }
+          params: [
+            { name: 'channel', type: 'string', value: 'mp_plus_manual' },
+            { name: 'subscribeRequirement', type: 'boolean', value: 'true' },
+            { name: 'subscribeTemplateId', type: 'string', value: 'TEMPLATE_OVERDUE_ALERT' }
+          ]
         }
       ],
       
@@ -1152,7 +874,9 @@ const initExperiments = () => {
         name: '对照组',
         description: '现有短信文案',
         trafficPercent: 50,
-        config: { smsTemplate: 'template_A' }
+        params: [
+          { name: 'smsTemplate', type: 'string', value: 'template_A' }
+        ]
       },
       treatmentGroups: [
         {
@@ -1160,14 +884,18 @@ const initExperiments = () => {
           name: '实验组1-强调优惠',
           description: '强调提前还款优惠',
           trafficPercent: 25,
-          config: { smsTemplate: 'template_B' }
+          params: [
+            { name: 'smsTemplate', type: 'string', value: 'template_B' }
+          ]
         },
         {
           id: 'grp_treatment_2',
           name: '实验组2-强调便利',
           description: '强调还款便利性',
           trafficPercent: 25,
-          config: { smsTemplate: 'template_C' }
+          params: [
+            { name: 'smsTemplate', type: 'string', value: 'template_C' }
+          ]
         }
       ],
       
