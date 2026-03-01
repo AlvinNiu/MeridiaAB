@@ -727,32 +727,6 @@ const initExperiments = () => {
           ]
         }
       ],
-                dataMapping: {
-                  thing1: '{到期日期}',
-                  amount2: '{应还金额}',
-                  thing3: '{产品名称}'
-                }
-              },
-              {
-                phase: 'T日',
-                pushTime: '10:00',
-                templateId: 'TEMPLATE_REPAYMENT_REMIND',
-                pagePath: '/pages/repayment/index?orderId={orderId}&urgent=true',
-                dataMapping: {
-                  thing1: '今日',
-                  amount2: '{应还金额}',
-                  thing3: '{产品名称}'
-                },
-                urgencyLevel: 'high'
-              }
-            ],
-            smartDedup: true,
-            dedupStrategy: 'if_repaid_stop',
-            fallbackChannel: 'sms',
-            fallbackTrigger: 'push_fail_or_unsubscribed'
-          }
-        }
-      ],
       
       trafficConfig: {
         diversionType: 'hash',
